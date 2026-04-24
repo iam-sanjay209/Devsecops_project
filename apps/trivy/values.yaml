@@ -1,0 +1,29 @@
+# Trivy Helm Values
+image:
+  repository: aquasec/trivy
+  tag: 0.50.0
+  pullPolicy: IfNotPresent
+
+trivy:
+  service:
+    type: ClusterIP
+    port: 4954
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+  db:
+    repository: ghcr.io/aquasecurity/trivy-db
+    tag: "v2"
+
+  cache:
+    redis:
+      enabled: false
+
+persistence:
+  enabled: false

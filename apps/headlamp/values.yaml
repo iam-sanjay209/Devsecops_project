@@ -1,0 +1,23 @@
+# Headlamp Helm Values
+image:
+  repository: headlamp/headlamp
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+service:
+  type: LoadBalancer
+  port: 8080
+
+config:
+  clusterName: "eks-dev"
+  inCluster: true
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

@@ -1,0 +1,28 @@
+# SonarQube Helm Values
+image:
+  repository: sonarqube
+  tag: 10.5.1-community
+  pullPolicy: IfNotPresent
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: gp3
+
+service:
+  type: LoadBalancer
+  port: 9000
+
+postgresql:
+  enabled: true
+  persistence:
+    size: 5Gi
+    storageClass: gp3
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: 2000m
+    memory: 4Gi

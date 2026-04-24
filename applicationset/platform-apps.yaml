@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: platform-apps
+  namespace: argocd
+spec:
+  generators:
+    - matrix:
+        generators:
+          - git:
+              repoURL: https://github.com/iam-sanjay209/Devsecops_project.git
+              revision: HEAD
+              directories:
+                - path: apps/*
+          - matrix:
+              generators:
+                - values:
+                    keys:
+                      - jenkins
+                      - sonarqube
+                      - headlamp
+                      - dependency-track
+                      - trivy
+  template:
+    metadata:
+      name: '{{path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/iam-sanjay209/Devsecops_project.git
+        targetRevision: HEAD
+        path: '{{path}}/values.yaml'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

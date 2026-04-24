@@ -1,0 +1,25 @@
+# Jenkins Helm Values
+controller:
+  image: jenkins/jenkins
+  tag: lts
+  imagePullPolicy: IfNotPresent
+  
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: 2000m
+      memory: 4Gi
+
+  serviceType: LoadBalancer
+
+persistence:
+  enabled: true
+  size: 20Gi
+  storageClass: gp3
+
+agent:
+  image: jenkins/inbound-agent
+  cpu: 500m
+  memory: 512Mi

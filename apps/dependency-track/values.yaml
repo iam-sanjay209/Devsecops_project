@@ -1,0 +1,34 @@
+# Dependency-Track Helm Values
+image:
+  repository: dependencytrack/dependency-track
+  tag: 4.11.0
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 8080
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: gp3
+
+api:
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 2Gi
+
+frontend:
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
